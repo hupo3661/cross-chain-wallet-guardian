@@ -1,0 +1,39 @@
+=== forge build ===
+Compiling 4 files with Solc 0.8.29
+Solc 0.8.29 finished in 2.83s
+Compiler run successful!
+
+=== forge test -vv ===
+No files changed, compilation skipped
+
+Ran 2 tests for test/SmokeReactive.t.sol:SmokeReactiveTest
+[PASS] test_react_counts_when_system_calls() (gas: 117912)
+[PASS] test_react_reverts_for_non_system() (gas: 34819)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 666.69µs (161.41µs CPU time)
+
+Ran 9 tests for test/VaultGuardian.t.sol:VaultGuardianTest
+[PASS] test_double_execution_reverts() (gas: 322319)
+[PASS] test_execute_withdrawal_only_guardian() (gas: 190459)
+[PASS] test_freeze_and_refund_only_guardian() (gas: 190731)
+[PASS] test_guardian_approve_executes_withdrawal() (gas: 312223)
+[PASS] test_guardian_block_freezes_and_refunds() (gas: 302696)
+[PASS] test_guardian_rejects_wrong_callback_sender() (gas: 216473)
+[PASS] test_request_reverts_when_frozen() (gas: 310540)
+[PASS] test_reserved_prevents_overcommit() (gas: 213340)
+[PASS] test_unfreeze_only_owner() (gas: 289105)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 9.14ms (8.01ms CPU time)
+
+Ran 10 tests for test/WalletSentinel.t.sol:WalletSentinelTest
+[PASS] test_callback_request_recorded_when_delivery_disabled() (gas: 538963)
+[PASS] test_compliant_withdrawal_approved_end_to_end() (gas: 633609)
+[PASS] test_daily_limit_blocked_on_third_withdrawal() (gas: 1244537)
+[PASS] test_limits_update_via_event_changes_enforcement() (gas: 654626)
+[PASS] test_non_whitelisted_blocked() (gas: 569902)
+[PASS] test_over_single_limit_blocked_frozen_and_refunded() (gas: 590325)
+[PASS] test_react_ignores_foreign_contract_and_chain() (gas: 111893)
+[PASS] test_react_reverts_for_non_system() (gas: 47390)
+[PASS] test_unfreeze_and_resume_after_block() (gas: 958624)
+[PASS] test_whitelist_removal_via_event_blocks() (gas: 634376)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 7.67ms (7.50ms CPU time)
+
+Ran 3 test suites in 12.51ms (17.48ms CPU time): 21 tests passed, 0 failed, 0 skipped (21 total tests)
