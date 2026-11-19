@@ -1,0 +1,18 @@
+# secrets — never commit
+.env
+.env.*
+evm-wallet.json
+*-wallet.json
+**/evm-wallet/
+private*.txt
+
+# foundry
+cache/
+out/
+broadcast/*/31337/
+broadcast/**/dry-run/
+docs-out/
+
+# node / frontend
+node_modules/
+dist/
