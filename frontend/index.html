@@ -1,8 +1,39 @@
 <!doctype html>
-<html lang="zh-CN">
-<head><meta charset="utf-8"><title>Wallet Sentinel — 演示页（占位）</title></head>
+<html lang="en">
+<head><meta charset="utf-8"><title>Cross-Chain Wallet Guardian — Demo</title>
+<style>body{font-family:system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.6;color:#111}code{word-break:break-all;background:#f3f4f6;padding:2px 6px;border-radius:4px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}h1{font-size:28px}.ok{color:#067647}.bad{color:#b42318}</style>
+</head>
 <body>
-<h1>Wallet Sentinel 演示页</h1>
-<p>占位：后续接入 ethers.js，填参数部署金库、触发正常/异常转出，并列出闭环三段链上哈希。</p>
+<h1>Cross-Chain Wallet Guardian</h1>
+<p>Reactive Omni Buildathon · Set It and Forget It. A Reactive contract on Lasna watches every
+withdrawal request from a Base Sepolia vault and enforces a 1,000-token single limit,
+2,500-token daily limit, and recipient whitelist via callback — automatically.</p>
+
+<h2>Deployed contracts (testnets, 2026-12-03)</h2>
+<table>
+<tr><th>Contract</th><th>Chain</th><th>Address</th></tr>
+<tr><td>Vault</td><td>Base Sepolia</td><td><code>0xca902f059f15E5Ac07c772Bdd0E06b15320c8993</code></td></tr>
+<tr><td>Guardian</td><td>Base Sepolia</td><td><code>0x8964c732730a1e5840ED489DFAe04400Dd21ce04</code></td></tr>
+<tr><td>MockToken (demo asset)</td><td>Base Sepolia</td><td><code>0x5E63c53507ff9938Da796d374D16beaa3bFaD959</code></td></tr>
+<tr><td>WalletSentinel</td><td>Reactive Lasna</td><td><code>0x5E63c53507ff9938Da796d374D16beaa3bFaD959</code></td></tr>
+</table>
+
+<h2 class="ok">Scenario A — compliant 500-token withdrawal approved</h2>
+<table>
+<tr><th>Stage</th><th>Tx hash</th></tr>
+<tr><td>1. Origin request (Base Sepolia)</td><td><a href="https://sepolia.basescan.org/tx/0xbba5fd71ad7c5f79c4d3de9b6678742e616643c7411142224d83ff82ae66d827"><code>0xbba5fd71ad7c5f79c4d3de9b6678742e616643c7411142224d83ff82ae66d827</code></a></td></tr>
+<tr><td>2. Reactive reaction (Lasna)</td><td><a href="https://lasna.reactscan.net/tx/0x8dfe6edcfd2265c0c42481db44ab9b44089fc720e05e0fd5990a3ee211c12d4c"><code>0x8dfe6edcfd2265c0c42481db44ab9b44089fc720e05e0fd5990a3ee211c12d4c</code></a></td></tr>
+<tr><td>3. Callback execution (Base Sepolia)</td><td><a href="https://sepolia.basescan.org/tx/0x881b2d83535f55f85907031d681f46a8d19e18afa7abe94e6b5de7ae6f3268a0"><code>0x881b2d83535f55f85907031d681f46a8d19e18afa7abe94e6b5de7ae6f3268a0</code></a></td></tr>
+</table>
+
+<h2 class="bad">Scenario B — over-limit 1,500-token withdrawal blocked, vault frozen, refunded</h2>
+<table>
+<tr><th>Stage</th><th>Tx hash</th></tr>
+<tr><td>1. Origin request (Base Sepolia)</td><td><a href="https://sepolia.basescan.org/tx/0x2d0316c5fc4f89cefc8f8dd5c32a00ff7398252dbdd2fc502260d83b04a1a9d7"><code>0x2d0316c5fc4f89cefc8f8dd5c32a00ff7398252dbdd2fc502260d83b04a1a9d7</code></a></td></tr>
+<tr><td>2. Reactive reaction (Lasna)</td><td><a href="https://lasna.reactscan.net/tx/0x0996c89c387ff5ca4f18a7ef09cdb1173bd1b054cc7b3e07cd1c04692aef5a46"><code>0x0996c89c387ff5ca4f18a7ef09cdb1173bd1b054cc7b3e07cd1c04692aef5a46</code></a></td></tr>
+<tr><td>3. Callback execution (Base Sepolia)</td><td><a href="https://sepolia.basescan.org/tx/0x05ed3d961c76610ca4d6d3de0d7a949de74e44bc67ee3a8c4902e8adde774de6"><code>0x05ed3d961c76610ca4d6d3de0d7a949de74e44bc67ee3a8c4902e8adde774de6</code></a></td></tr>
+</table>
+<p>Owner unfreeze after Scenario B:
+<a href="https://sepolia.basescan.org/tx/0x851df0cc38ec328ab5c5678d46bde1d039a123e84cdf92e25020725e7475ec9c"><code>0x851df0cc38ec328ab5c5678d46bde1d039a123e84cdf92e25020725e7475ec9c</code></a></p>
 </body>
 </html>
