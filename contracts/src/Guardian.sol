@@ -39,6 +39,7 @@ contract Guardian is AbstractCallback {
     /// @param withdrawalId_ 被放行的申请 id。
     function approveWithdrawal(address callbackSender_, uint256 withdrawalId_)
         external
+        onlyServiceProvider
         onlyCallbackSender(callbackSender_)
     {
         emit WithdrawalApproved(withdrawalId_);
@@ -51,6 +52,7 @@ contract Guardian is AbstractCallback {
     /// @param reason_ 拦截原因码（1=超单笔限额，2=不在白名单，3=超日累计限额）。
     function blockWithdrawal(address callbackSender_, uint256 withdrawalId_, uint8 reason_)
         external
+        onlyServiceProvider
         onlyCallbackSender(callbackSender_)
     {
         emit WithdrawalBlocked(withdrawalId_, reason_);

@@ -89,5 +89,5 @@ forge script script/DeployAll.s.sol:WireSentinel --rpc-url lasna --broadcast
 
 ## 已知未决
 
-- CALLBACK_PROXY（Base Sepolia）官方地址：第 0 步部署当天从官方文档核实后回填到本文件。
+- CALLBACK_PROXY（Base Sepolia）官方地址：`0x476F44b11F5C942c58f4c8E3d0300E5710743585`（2026-12-03 已从 dev.reactive.network/origins-and-destinations 核实并用于部署，见 `~/workspace/reactive/进度-2026-12-03.md`）。
 - Sentinel 初始资金 0.5 lREACT 是否够多次演示：每次反应/回调都计费，演示前查 debt，余额低先补充再演。

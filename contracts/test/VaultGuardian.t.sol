@@ -5,6 +5,7 @@ import { Test } from "forge-std/Test.sol";
 import { Vault } from "../src/Vault.sol";
 import { Guardian } from "../src/Guardian.sol";
 import { AbstractCallback } from "reactive-lib-omni/base/AbstractCallback.sol";
+import { AbstractPayer } from "reactive-lib-omni/base/AbstractPayer.sol";
 import { MockToken } from "./mocks/MockToken.sol";
 
 /// @title Vault + Guardian 单元测试（不经 Sentinel，直接验证目标链侧的权限与资金规则）。
@@ -64,6 +65,7 @@ contract VaultGuardianTest is Test {
 
     function test_request_reverts_when_frozen() public {
         uint256 id = _request(bob, 50);
+        vm.prank(PROXY);
         guardian.blockWithdrawal(sentinelAddr, id, 1);
         assertTrue(vault.frozen());
 
@@ -74,6 +76,7 @@ contract VaultGuardianTest is Test {
 
     function test_unfreeze_only_owner() public {
         uint256 id = _request(bob, 50);
+        vm.prank(PROXY);
         guardian.blockWithdrawal(sentinelAddr, id, 1);
 
         vm.prank(bob);
@@ -92,8 +95,10 @@ contract VaultGuardianTest is Test {
 
     function test_double_execution_reverts() public {
         uint256 id = _request(bob, 50);
+        vm.prank(PROXY);
         guardian.approveWithdrawal(sentinelAddr, id);
         vm.expectRevert(abi.encodeWithSelector(Vault.WithdrawalNotPending.selector, id));
+        vm.prank(PROXY);
         guardian.approveWithdrawal(sentinelAddr, id);
     }
 
@@ -103,6 +108,7 @@ contract VaultGuardianTest is Test {
 
     function test_guardian_approve_executes_withdrawal() public {
         uint256 id = _request(bob, 50);
+        vm.prank(PROXY);
         guardian.approveWithdrawal(sentinelAddr, id);
 
         (, , , Vault.WithdrawalStatus status, ) = vault.withdrawals(id);
@@ -113,6 +119,7 @@ contract VaultGuardianTest is Test {
 
     function test_guardian_block_freezes_and_refunds() public {
         uint256 id = _request(bob, 70);
+        vm.prank(PROXY);
         guardian.blockWithdrawal(sentinelAddr, id, 2);
 
         (, , , Vault.WithdrawalStatus status, uint8 reason) = vault.withdrawals(id);
@@ -129,11 +136,22 @@ contract VaultGuardianTest is Test {
         vm.expectRevert(
             abi.encodeWithSelector(AbstractCallback.CallbackNotAuthorized.selector, impostor, sentinelAddr)
         );
+        vm.prank(PROXY);
         guardian.approveWithdrawal(impostor, id);
 
         vm.expectRevert(
             abi.encodeWithSelector(AbstractCallback.CallbackNotAuthorized.selector, impostor, sentinelAddr)
         );
+        vm.prank(PROXY);
         guardian.blockWithdrawal(impostor, id, 1);
+    }
+
+    function test_guardian_rejects_non_proxy_caller() public {
+        // 即使偽造正確的 sentinelAddr，非回調代理直接調用也必須被拒。
+        uint256 id = _request(bob, 50);
+        vm.expectRevert(
+            abi.encodeWithSelector(AbstractPayer.NotAuthorized.selector, address(this), PROXY)
+        );
+        guardian.approveWithdrawal(sentinelAddr, id);
     }
 }
